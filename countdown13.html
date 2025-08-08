@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #89f7fe 0%, #66a6ff 100%);
+    color: #fff;
+    text-align: center;
+    padding: 50px;
+  }
+
+  h1 {
+    font-size: 2em;
+    margin-bottom: 20px;
+  }
+
+  /* Обертка для картинки с таймером */
+  .image-container {
+    position: relative;
+    display: inline-block;
+    max-width: 600px;
+    width: 100%;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+
+  /* Само изображение */
+  .caricature {
+    width: 100%;
+    display: block;
+    border-radius: 10px;
+  }
+
+  /* Обертка для таймера поверх картинки */
+  .countdown-overlay {
+    position: absolute;
+    top:50%;
+    left:50%;
+    transform: translate(-50%, -50%);
+    display:flex;
+    gap:20px;
+    background-color: rgba(0,0,0,0.4);
+    padding:20px;
+    border-radius:15px;
+    align-items:center;
+}
+
+/* Стиль для каждого блока времени */
+.time-box {
+   background-color: rgba(255,255,255,0.2);
+   padding:15px;
+   border-radius:10px;
+   min-width:80px;
+   transition:.3s all ease;
+}
+
+.time-box:hover {
+   background-color: rgba(255,255,255,0.4);
+   transform: scale(1.05);
+}
+
+.time-value {
+   font-size:2em;
+   font-weight:bold;
+}
+
+.label {
+   font-size:.7em; 
+   margin-top:.3em; 
+   display:block; 
+   color:#ffd700; 
+}
+
+/* Название в нижней части картинки */
+.bottom-title {
+  position:absolute;
+  bottom:10px; 
+  width:100%;
+  text-align:center; 
+  font-size:1.5em; 
+  font-weight:bold; 
+  color:#ffffff; 
+  background-color: rgba(0,0,0,0.4); 
+  padding:8px 0; 
+}
+
+/* Стиль для GIF (удалён) */
+.year-gif {
+  margin-top:30px;
+}
+</style>
+</head>
+<body>
+
+<h1>Едем драть рыбу в ТО</h1>
+
+<!-- Обертка для картинки с таймером -->
+<div class="image-container">
+ <img src="https://papik.pro/izobr/uploads/posts/2023-02/1677139666_papik-pro-p-pyanie-ribaki-karikatura-22.jpg" alt="Пьяные рыбаки" class="caricature"/>
+ <!-- Поверх картинки размещаем таймер -->
+ <div class="countdown-overlay">
+   <div class="time-box" id="days">
+     <div class="time-value" id="days-value">--</div>
+     <div class="label">Дней</div>
+   </div>
+   <div class="time-box" id="hours">
+     <div class="time-value" id="hours-value">--</div>
+     <div class="label">Часов</div>
+   </div>
+   <div class="time-box" id="minutes">
+     <div class="time-value" id="minutes-value">--</div>
+     <div class="label">Минут</div>
+   </div>
+   <div class="time-box" id="seconds">
+     <div class="time-value" id="seconds-value">--</div>
+     <div class="label">Секунд</div>
+   </div>
+ </div>
+ <!-- Название в нижней части -->
+ <div class="bottom-title">Едем драть рыбу в ТО</div>
+</div>
+
+<!-- Удалён блок с GIF -->
+<!--
+<div class="year-gif">
+<img src="https://media.giphy.com/media/3oKIPwoeG7U8kUQXWk/giphy.gif" alt="Текущий год -2024" width="200"/>
+<p style="margin-top:10px;font-size:1.2em;">2024 год!</p>
+</div>
+-->
+
+<script>
+// Устанавливаем дату и время окончания отсчета
+const targetDate = new Date('2025-08-20T19:00:00');
+
+function updateCountdown() {
+  const now = new Date();
+  
+  const diff = targetDate - now;
+
+  if (diff <= 0) {
+    document.getElementById('days').textContent = '00';
+    document.getElementById('hours').textContent = '00';
+    document.getElementById('minutes').textContent = '00';
+    document.getElementById('seconds').textContent = '00';
+    clearInterval(timerInterval);
+    alert('Время рыбалки! Удачи!');
+        return;
+      }
+    
+      const days = Math.floor(diff / (1000 *60*60*24));
+      const hours = Math.floor((diff / (1000 *60*60)) %24);
+      const minutes = Math.floor((diff / (1000*60)) %60);
+      const seconds = Math.floor((diff / 1000) %60);
+    
+      document.getElementById('days-value').textContent = String(days).padStart(2,'0');
+      document.getElementById('hours-value').textContent = String(hours).padStart(2,'0');
+      document.getElementById('minutes-value').textContent = String(minutes).padStart(2,'0');
+      document.getElementById('seconds-value').textContent = String(seconds).padStart(2,'0');
+}
+
+// Обновляем каждую секунду
+updateCountdown();
+const timerInterval = setInterval(updateCountdown,1000);
+</script>
+
+</body>
+</html>
